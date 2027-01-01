@@ -41,14 +41,11 @@ jobs:
       - name: Build Debug APK
         shell: bash
         run: |
-          set -o pipefail
           chmod +x gradlew
-          ./gradlew :manager:assembleDebug 2>&1 | tee build.log
-          BUILD_EXIT=${PIPESTATUS[0]}
-          if [ $BUILD_EXIT -ne 0 ]; then
+          if ! ./gradlew :manager:assembleDebug 2>&1 | tee build.log; then
             echo "=== ERRO EXATO ==="
-            grep -iE "CMake Error|FAILED|error:|FATAL|What went wrong" build.log | tail -n 30
-            exit $BUILD_EXIT
+            tail -n 60 build.log
+            exit 1
           fi
 
       - name: Upload APK
