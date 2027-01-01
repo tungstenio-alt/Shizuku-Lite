@@ -13,11 +13,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP and fix colors
+      - name: Extract ZIP and fix resources
         run: |
           unzip -q Shizuku-master_6.zip
           mv Shizuku-master/* .
           sed -i 's|</resources>|    <color name="app_color_dark">#00FF41</color>\n    <color name="app_color_light">#00FF41</color>\n</resources>|' manager/src/main/res/values/colors.xml
+          sed -i 's|Base\.Theme\.Shizuku|Theme.Material3.Dark.NoActionBar|g' manager/src/main/res/values-night/styles.xml
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
