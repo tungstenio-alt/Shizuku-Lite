@@ -30,6 +30,7 @@ jobs:
       - name: Fetch Shizuku API submodule
         run: |
           git clone https://github.com/RikkaApps/Shizuku-API.git api
+          sed -i '/enableKotlin/d' api/*/build.gradle api/build.gradle 2>/dev/null || true
 
       - name: Build Debug APK
         run: |
