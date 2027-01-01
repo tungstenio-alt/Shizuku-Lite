@@ -19,6 +19,12 @@ jobs:
         run: |
           unzip -q -o Shizuku-master_6.zip
           cp -a Shizuku-master/. .
+          cat >> manager/build.gradle <<'GRADLE'
+
+          configurations.configureEach {
+              resolutionStrategy.force 'org.lsposed.libcxx:libcxx:27.0.12077973'
+          }
+          GRADLE
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
